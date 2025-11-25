@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delegacia 5.0 - Chatbot Inteligente</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+</head>
+
+<body class="chat-body">
+
+    <header class="chat-header">
+        <div class="logo-area">
+            <img src="{{ url_for('static', filename='images/brasao_oficial_da_policia_civil_de_pernambuco_1.jpg') }}" alt="Logo Delegacia" class="logo">
+            <h1>Delegacia 5.0</h1>
+            <p>Inteligência Criminal e Predição de Crimes</p>
+        </div>
+        <nav>
+            <a href="/">← Voltar ao Painel</a>
+        </nav>
+    </header>
+
+    <main class="chat-container">
+
+        <div id="chatBox" class="chat-box">
+
+            <div class="msg bot-msg">
+                <div class="sender">Agente IA</div>
+                <div class="text">
+Olá, policial. Aqui é o Assistente Delegacia 5.0.
+Como posso apoiar sua análise ou operação?
+                </div>
+            </div>
+
+        </div>
+
+        <div id="typingIndicator" class="typing-indicator" style="display: none;">
+            <span></span><span></span><span></span>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="userMessage" placeholder="Digite sua pergunta..." autofocus>
+            <button id="sendBtn">Enviar</button>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2025 Delegacia 5.0 | Sistema de Inteligência Criminal</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+</body>
+</html>

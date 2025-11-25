@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Delegacia 5.0 — Forense de Imagens{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/forense.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="forense-shell container my-4">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm p-3">
+                <h5 class="fw-bold mb-3"><i class="bi bi-camera-video"></i> Upload / Imagem</h5>
+
+                <div id="dropArea" class="drop-area">
+                    <input id="imgInput" type="file" accept="image/*" />
+                    <p>Arraste e solte uma imagem aqui ou clique para selecionar</p>
+                </div>
+
+                <div class="preview-wrapper mt-3">
+                    <div class="image-frame" id="imageFrame">
+                        <img id="previewImg" src="" alt="preview" style="display:none;">
+                        <canvas id="overlayCanvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="mt-3 d-flex gap-2">
+                    <button id="analyzeBtn" class="btn btn-primary flex-fill" disabled>🔎 Analisar imagem</button>
+                    <button id="clearBtn" class="btn btn-secondary">Limpar</button>
+                </div>
+
+                <small class="text-muted d-block mt-2">
+                    Tipos aceitos: JPG, PNG, TIFF. Tamanho recomendado &lt; 8MB.
+                </small>
+            </div>
+
+            <div class="card shadow-sm mt-3 p-3">
+                <h6 class="fw-bold">Histórico de análises</h6>
+                <ul id="historyList" class="list-unstyled mb-0"></ul>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm p-3">
+                <h5 class="fw-bold mb-3"><i class="bi bi-search"></i> Resultado da Análise</h5>
+
+                <div id="resultsPane">
+                    <div id="evidenceList" class="mb-3"></div>
+                    <div id="reportBox" class="report-box"></div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-3 p-3">
+                <h6 class="fw-bold">Ações</h6>
+                <div class="d-flex gap-2 mt-2">
+                    <button id="downloadReport" class="btn btn-success" disabled>Exportar Relatório (TXT)</button>
+                    <button id="downloadAnnotated" class="btn btn-outline-success" disabled>Baixar Imagem Anotada</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/forense.js') }}"></script>
+{% endblock %}

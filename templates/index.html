@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}Delegacia 5.0 – Sistema de Predição Operacional{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <img src="{{ url_for('static', filename='images/brasao_oficial_da_policia_civil_de_pernambuco_1.jpg') }}" alt="logo" width="90" class="mb-3 opacity-75">
+        <h1 class="display-5 fw-bold text-dark">
+            Delegacia 5.0 – Análise Operacional
+        </h1>
+        <p class="lead text-muted">
+            Sistema Inteligente de Predição Criminal • Polícia Civil de Pernambuco
+        </p>
+        <hr class="w-50 mx-auto opacity-50">
+    </div>
+
+    <!-- CARD DE FILTROS -->
+    <div class="card border-0 shadow-lg mb-5">
+        <div class="card-header bg-dark text-warning py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-shield-lock"></i> Painel de Filtros Operacionais
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <form id="predictionForm">
+                <div class="row g-4">
+
+                    <!-- Cidade -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Cidade <span class="text-danger">*</span></label>
+                        <select id="cidade" class="form-select" required>
+                            <option value="">Selecione...</option>
+                            {% for cidade in cidades %}
+                                <option value="{{ cidade }}">{{ cidade }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Bairro -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Bairro</label>
+                        <select id="bairro" class="form-select" disabled>
+                            <option>Selecione uma cidade primeiro...</option>
+                        </select>
+                        <small class="text-muted">Opcional — análise por área geral da cidade.</small>
+                    </div>
+
+                    <!-- Tipo Crime -->
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Tipos de Crime</label>
+                        <select id="crimes" class="form-select" multiple size="5">
+                            {% for crime in tipos_crime %}
+                                <option value="{{ crime }}">{{ crime }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">
+                            Opcional — use Ctrl/Cmd para selecionar múltiplos tipos.
+                        </small>
+                    </div>
+
+                    <!-- Data -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Data</label>
+                        <input type="date" id="data" class="form-control">
+                    </div>
+
+                    <!-- Dia Semana -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Dia da Semana</label>
+                        <select id="dia_semana" class="form-select">
+                            <option value="">Selecione…</option>
+                            {% for dia in dias_semana %}
+                                <option value="{{ dia }}">{{ dia }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Hora -->
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">
+                            Horário Operacional: <span id="horaValue" class="fw-bold">12h</span>
+                        </label>
+                        <input type="range" class="form-range" id="hora" min="0" max="23" value="12">
+                        <small class="text-muted">Ajuste o horário para a previsão.</small>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-dark btn-lg px-5">
+                        <i class="bi bi-search"></i> Gerar Análise
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- LOADING -->
+    <div id="loadingSpinner" class="text-center my-4" style="display:none;">
+        <div class="spinner-border text-dark" role="status"></div>
+        <p class="mt-3 text-muted">Processando análise com modelos operacionais…</p>
+    </div>
+
+
+    <!-- RESULTADOS -->
+    <div id="resultsArea" style="display:none;">
+
+        <!-- Filtros -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="m-0"><i class="bi bi-sliders"></i> Filtros Aplicados</h5>
+            </div>
+            <div class="card-body">
+                <div id="filtrosAplicados" class="row gy-2"></div>
+            </div>
+        </div>
+
+        <!-- Tabela -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-warning fw-bold">
+                <i class="bi bi-list-ol"></i> Ranking de Ocorrências por Probabilidade
+            </div>
+            <div class="card-body table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Tipo</th>
+                            <th>Nível</th>
+                            <th>Probabilidade</th>
+                            <th>Estimativa</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white fw-bold">
+                        <i class="bi bi-bar-chart-line"></i> Probabilidade por Crime
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartProbabilidade"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-danger text-white fw-bold">
+                        <i class="bi bi-pie-chart"></i> Distribuição de Risco
+                    </div>
+                    <div class="card-body">
+                        <canvas id="chartRisco"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SOBRE -->
+    <div class="card shadow-sm mt-5 mb-5">
+        <div class="card-header bg-secondary text-white">
+            <h5 class="m-0"><i class="bi bi-info-circle"></i> Sobre o Sistema (Uso Operacional)</h5>
+        </div>
+
+        <div class="card-body">
+            <p>
+                O <strong>Delegacia 5.0</strong> é um sistema de apoio à tomada de decisão destinado a policiais em serviço,
+                oferecendo previsão estatística baseada em Machine Learning e dados históricos das cidades de
+                <strong>Recife, Olinda e Jaboatão dos Guararapes</strong>.
+            </p>
+
+            <h6 class="fw-bold">Modelos Utilizados:</h6>
+            <ul>
+                <li><strong>Classificação:</strong> Random Forest</li>
+                <li><strong>Regressão:</strong> Random Forest Regressor</li>
+            </ul>
+
+            <h6 class="fw-bold">Finalidade:</h6>
+            <ul>
+                <li>Análises preditivas para patrulhamento</li>
+                <li>Planejamento de operações</li>
+                <li>Monitoramento de áreas críticas</li>
+                <li>Melhor alocação de efetivo e viaturas</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,111 @@
+/* ============================================================
+   BOLETIM.CSS — REDEsign INSTITUCIONAL (COM DARK MODE)
+   ============================================================ */
+
+/* Reset mínimo */
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; padding:0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f7fa; color:#12202a; }
+
+/* APP SHELL */
+.app-shell { min-height:100vh; display:flex; flex-direction:column; }
+
+/* TOPBAR */
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 20px;
+    background: linear-gradient(90deg,#0a4d8c 0%, #083b6b 100%);
+    color:#fff;
+    box-shadow: 0 4px 16px rgba(4,22,38,0.12);
+}
+.logo-block { display:flex; align-items:center; gap:12px; }
+.logo-mark { width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:6px; background:transparent; }
+.logo-text .org { font-weight:700; font-size:14px; letter-spacing:0.2px; }
+.logo-text .system { font-size:12px; opacity:0.9; }
+
+/* topbar right */
+.topbar-right { display:flex; align-items:center; gap:10px; }
+.icon-btn { background:transparent; border:none; color:#fff; cursor:pointer; padding:6px; border-radius:6px; }
+.icon-btn svg { opacity:0.95; }
+
+/* LAYOUT PRINCIPAL */
+.boletim-wrapper { display:grid; grid-template-columns: 360px 1fr; gap:28px; max-width:1200px; margin:28px auto; width:95%; align-items:start; }
+
+/* MOBILE */
+@media (max-width:980px){
+    .boletim-wrapper { grid-template-columns: 1fr; padding:12px; }
+}
+
+/* CARD PADRÃO */
+.card {
+    background: #ffffff;
+    border: 1px solid #e1e7ee;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 6px 22px rgba(10, 30, 45, 0.04);
+}
+.card-titulo { margin:0 0 12px 0; font-weight:700; color:#153147; font-size:16px; }
+
+/* LEFT / RIGHT COLUMNS */
+.left-col { display:flex; flex-direction:column; gap:20px; }
+.right-col { display:flex; flex-direction:column; gap:20px; }
+
+/* recorder */
+.recorder { display:flex; align-items:center; gap:18px; }
+.mic-wrap { display:flex; gap:10px; align-items:center; }
+.rec-btn { background:#0a4d8c; color:#fff; border-radius:10px; padding:10px 14px; display:flex; gap:8px; align-items:center; border:none; cursor:pointer; font-weight:700; }
+.rec-stop { background:#b62525; }
+.rec-btn svg { width:18px; height:18px; opacity:0.98; }
+.rec-timer { font-weight:700; color:#213d4d; font-size:14px; }
+
+/* status */
+.status { color:#425a66; font-weight:600; font-size:13px; }
+
+/* side-by-side transcrição / relatório */
+.side-by-side { display:flex; gap:18px; }
+.side-by-side .col { flex:1; }
+.caixa-texto { background:#f6f8fa; border-radius:8px; padding:14px; border:1px solid #e6ebf0; min-height:180px; max-height:380px; overflow:auto; white-space:pre-wrap; line-height:1.45; }
+
+/* assinatura canvas */
+.canvas-assinatura { width:100%; border-radius:8px; border:2px solid #2f3f4a; background:
+    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.98));
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02);
+    height:120px; }
+
+/* button group */
+.button-group { margin-top:12px; display:flex; gap:10px; }
+
+/* tabela boletins */
+.table-wrapper { overflow:auto; max-height:360px; }
+.boletim-table { width:100%; border-collapse:collapse; min-width:700px; }
+.boletim-table thead th { text-align:left; font-size:13px; color:#27414f; padding:10px 12px; background:#f2f6f9; position:sticky; top:0; z-index:1; border-bottom:1px solid #e0e6eb; }
+.boletim-table tbody td { padding:12px; border-bottom:1px dashed #e6edf3; vertical-align:top; font-size:14px; color:#1f3a47; }
+.action-buttons { display:flex; gap:8px; align-items:center; }
+
+/* small controls inside table */
+.small-btn { padding:6px 8px; border-radius:6px; font-size:13px; border:none; cursor:pointer; color:#fff; }
+.small-play { background:#0a4d8c; }
+.small-download { background:#1b8e3b; }
+.small-details { background:#6c6c6c; }
+
+/* modal */
+.modal { display:none; position:fixed; inset:0; background:rgba(6,18,28,0.6); align-items:center; justify-content:center; padding:20px; }
+.modal-content { background:#fff; padding:20px; border-radius:10px; max-width:800px; width:100%; max-height:90vh; overflow:auto; }
+
+/* responsive tweaks */
+@media (max-width:740px) {
+    .rec-btn { padding:10px; font-size:14px; }
+    .boletim-table { min-width:600px; }
+    .side-by-side { flex-direction:column; }
+}
+
+/* =========================
+   DARK MODE (toggle)
+   ========================= */
+:root { --bg:#f4f7fa; --card:#fff; --text:#12202a; --muted:#59707b; --accent:#0a4d8c; }
+body.dark { --bg:#0f1720; --card:#0b1116; --text:#dfe9f2; --muted:#99a9b4; --accent:#2b88d8; }
+body.dark { background: var(--bg); color:var(--text); }
+body.dark .card { background:var(--card); border:1px solid rgba(255,255,255,0.04); box-shadow:none; }
+body.dark .caixa-texto { background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.03); color:var(--text); }
+body.dark .topbar { background: linear-gradient(90deg,#083b6b,#06293f); }

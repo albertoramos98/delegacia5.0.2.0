@@ -1,0 +1,17 @@
+
+===============================
+📘 Model Training Summary
+===============================
+
+🔹 Classification (RandomForest)
+   - Accuracy: 0.9440
+   - F1 Score (weighted): 0.9329
+
+🔹 Regression (RandomForest)
+   - R² Score: 0.9984
+
+===============================
+Modelos e gráficos salvos em:
+- models/
+- static/images/
+===============================

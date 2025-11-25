@@ -1,0 +1,28 @@
+# --- Core ---
+Flask==3.0.0
+requests==2.31.0
+
+# --- OpenAI / IA ---
+openai>=1.40.0
+
+
+# --- Data Science ---
+numpy==1.26.2
+pandas==2.1.3
+scikit-learn==1.3.2
+xgboost==2.0.2
+joblib==1.3.2
+
+# --- Visualização ---
+matplotlib==3.8.2
+seaborn==0.13.0
+
+# --- Notebooks (opcional) ---
+jupyter==1.0.0
+notebook==7.0.6
+
+# --- Visão Computacional (para futura aba forense) ---
+opencv-python-headless==4.8.1.78
+
+# --- GPT4All (que você citou) ---
+gpt4all==2.7.0
